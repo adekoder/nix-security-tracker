@@ -26,6 +26,7 @@ class Package(models.Model):
     class Meta:  # type: ignore[override]
         indexes = [
             GinIndex(fields=["search_vector"]),
+            models.Index(fields=["name", "homepage"], name="package_name_homepage_idx"),
         ]
         triggers = [
             UpdateSearchVector(
